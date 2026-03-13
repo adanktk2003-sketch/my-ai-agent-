@@ -1,0 +1,33 @@
+{
+  "name": "ai-client-agent",
+  "version": "1.0.0",
+  "description": "AI-powered Client Hunting Agent for Shopee and TikTok Shop management services",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon server.js",
+    "hunt": "node index.js",
+    "pipeline": "node index.js"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.1",
+    "express": "^4.18.2",
+    "fs-extra": "^11.2.0",
+    "openai": "^4.28.0",
+    "puppeteer": "^22.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  },
+  "keywords": [
+    "ai",
+    "lead-generation",
+    "crm",
+    "shopee",
+    "tiktok"
+  ],
+  "author": "AI Client Hunting Agent",
+  "license": "MIT"
+}

@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased min-h-screen bg-gradient-to-br from-slate-50 to-slate-100;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative bg-white/70 backdrop-blur-md border border-white/20 shadow-glass rounded-xl overflow-hidden transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    @apply shadow-glass-hover translate-y-[-2px] bg-white/80;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors duration-200 flex items-center justify-center gap-2;
+  }
+  
+  .badge {
+    @apply px-2.5 py-1 text-xs font-semibold rounded-full bg-slate-100 text-slate-700 flex items-center gap-1 w-fit;
+  }
+  .badge-green {
+    @apply bg-emerald-100 text-emerald-800 ring-1 ring-inset ring-emerald-600/20;
+  }
+  .badge-yellow {
+    @apply bg-amber-100 text-amber-800 ring-1 ring-inset ring-amber-600/20;
+  }
+  .badge-red {
+    @apply bg-rose-100 text-rose-700 ring-1 ring-inset ring-rose-600/10;
+  }
+  .badge-brand {
+    @apply bg-indigo-100 text-indigo-700 ring-1 ring-inset ring-indigo-700/10;
+  }
+}
