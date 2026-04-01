@@ -132,6 +132,9 @@ export default function LeadsTable({ leads, onOutreach }) {
               <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">
                 Contact Info
               </th>
+              <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100/60 bg-white/40">
@@ -179,12 +182,23 @@ export default function LeadsTable({ leads, onOutreach }) {
                     {lead.instagram || lead.website || 'No social links'}
                   </div>
                 </td>
+                <td className="px-6 py-4 text-right">
+                  <a 
+                    href={`https://wa.me/923070736647?text=Lead Info:%0AStore: ${encodeURIComponent(lead.storeName)}%0AEmail: ${encodeURIComponent(lead.email || 'N/A')}%0AOther: ${encodeURIComponent(lead.instagram || lead.website || 'N/A')}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-sm font-medium text-white bg-emerald-600 rounded-lg hover:bg-emerald-700 transition-colors shadow-sm"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    WhatsApp
+                  </a>
+                </td>
               </tr>
             ))}
             
             {filteredLeads.length === 0 && (
               <tr>
-                <td colSpan="5" className="px-6 py-12 text-center text-slate-500">
+                <td colSpan="6" className="px-6 py-12 text-center text-slate-500">
                   <div className="flex flex-col items-center justify-center">
                     <Search className="w-8 h-8 text-slate-300 mb-2" />
                     <p className="font-medium">No leads found matching your criteria.</p>

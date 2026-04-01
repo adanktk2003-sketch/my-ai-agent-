@@ -42,7 +42,7 @@ async function runPipeline() {
     const { all: segmented } = segmentAllLeads(scoredLeads);
 
     // 5. Contact Finding (Enrichment)
-    const enrichedLeads = findContactsForAll(segmented);
+    const enrichedLeads = await findContactsForAll(segmented);
 
     // 6. AI Outreach Generation
     const leadsWithMessages = await generateMessages(enrichedLeads, { qualifiedOnly: true });

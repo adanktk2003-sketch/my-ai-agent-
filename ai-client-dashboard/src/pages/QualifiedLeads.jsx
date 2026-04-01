@@ -13,10 +13,11 @@ export default function QualifiedLeads() {
     setLoading(true);
     setError(null);
     try {
-      const data = await leadService.getQualifiedLeads();
-      setLeads(data.leads || []);
+      const data = await leadService.getAllLeads();
+      const highValueLeads = data.leads ? data.leads.filter(l => l.category !== 'Low Value Lead') : [];
+      setLeads(highValueLeads);
     } catch (err) {
-      setError('Failed to fetch qualified leads. Make sure the Node.js backend is running.');
+      setError('Failed to fetch leads. Make sure the Node.js backend is running.');
     } finally {
       setLoading(false);
     }
@@ -43,13 +44,13 @@ export default function QualifiedLeads() {
             <div className="p-2 bg-emerald-100 text-emerald-600 rounded-lg">
               <Target className="w-6 h-6" />
             </div>
-            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Qualified Leads</h1>
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">High Potential Leads</h1>
           </div>
-          <p className="text-slate-500 mt-1">High-priority targets ready for immediate outreach</p>
+          <p className="text-slate-500 mt-1">Potential and Qualified targets ready for outreach</p>
         </div>
-        
-        <button 
-          onClick={fetchData} 
+
+        <button
+          onClick={fetchData}
           disabled={loading}
           className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors shadow-sm text-sm font-medium"
         >
@@ -71,10 +72,10 @@ export default function QualifiedLeads() {
               <div>
                 <h3 className="text-xl font-bold mb-1">Ready for Action</h3>
                 <p className="text-blue-100/80 max-w-xl">
-                  You have {leads.length} pre-qualified leads with generated AI outreach messages ready to be dispatched.
+                  You have {leads.length} high-potential leads ready for action.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={handleOutreach}
                 className="bg-white text-blue-600 flex items-center gap-2 px-6 py-3 rounded-xl font-bold shadow-sm hover:scale-105 transition-transform"
               >
@@ -86,11 +87,11 @@ export default function QualifiedLeads() {
           <LeadsTable leads={leads} onOutreach={handleOutreach} />
         </div>
       )}
-      
+
       {loading && (
         <div className="flex flex-col items-center justify-center h-64">
-           <div className="w-10 h-10 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mb-4"></div>
-           <p className="text-slate-500 font-medium animate-pulse">Loading target list...</p>
+          <div className="w-10 h-10 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mb-4"></div>
+          <p className="text-slate-500 font-medium animate-pulse">Loading target list...</p>
         </div>
       )}
     </Layout>
